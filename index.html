@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>氣味入睡筆記｜氣味棲所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F5F0;
+    --pink: #DABFB8;
+    --green: #2C4A3B;
+    --gold: #E8D8C8;
+    --muted: #9A8A84;
+    --soft: #6A5A55;
+    --bg-chip: #EDE8E2;
+    --serif: 'Noto Serif TC', serif;
+    --sans: 'Noto Sans TC', sans-serif;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: #EFECE6;
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px 60px;
+  }
+
+  .logo-area {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .logo-area .brand {
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--green);
+    opacity: 0.7;
+  }
+  .logo-area .tagline {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 36px 28px 28px;
+    width: 100%;
+    max-width: 400px;
+    border: 0.5px solid var(--pink);
+    box-shadow: 0 2px 24px rgba(44,74,59,0.06);
+  }
+
+  .card-header {
+    margin-bottom: 28px;
+  }
+  .card-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+  .card-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--green);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .divider {
+    height: 0.5px;
+    background: var(--pink);
+    margin: 0 0 28px;
+  }
+
+  /* FORM */
+  .section { margin-bottom: 26px; }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--green);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.9;
+  }
+
+  .line-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 0.5px solid var(--pink);
+    font-size: 15px;
+    color: #333;
+    padding: 8px 0;
+    font-family: var(--sans);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .line-input:focus { border-bottom-color: var(--green); }
+  .line-input::placeholder { color: #C5B8B3; font-style: italic; font-size: 14px; }
+
+  textarea.line-input {
+    resize: none;
+    min-height: 64px;
+    line-height: 1.7;
+  }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 24px;
+    border: 0.5px solid var(--pink);
+    color: var(--soft);
+    cursor: pointer;
+    background: transparent;
+    font-family: var(--sans);
+    transition: all 0.18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip:hover { background: var(--bg-chip); }
+  .chip.on {
+    background: var(--pink);
+    color: var(--green);
+    font-weight: 500;
+    border-color: var(--pink);
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--green);
+    color: var(--cream);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: var(--sans);
+    cursor: pointer;
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .submit-btn:hover { opacity: 0.88; }
+  .submit-btn:active { transform: scale(0.98); }
+
+  /* RESULT */
+  .result-page { display: none; flex-direction: column; align-items: center; padding: 40px 20px 60px; min-height: 100vh; background: #EFECE6; }
+
+  .result-hint {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .result-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 32px 26px 26px;
+    width: 100%;
+    max-width: 400px;
+    border: 0.5px solid var(--pink);
+    box-shadow: 0 2px 24px rgba(44,74,59,0.06);
+  }
+
+  .rc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 22px;
+  }
+  .rc-brand-block .rc-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--green);
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 5px;
+  }
+  .rc-brand-block .rc-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--green);
+  }
+  .rc-date {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    padding-top: 2px;
+  }
+
+  .rc-divider { height: 0.5px; background: var(--pink); margin-bottom: 22px; }
+
+  .rc-section { margin-bottom: 20px; }
+  .rc-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--green);
+    font-weight: 500;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+  .rc-name {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--green);
+  }
+  .rc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rc-chip {
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    background: var(--pink);
+    color: var(--green);
+    font-weight: 500;
+  }
+  .rc-text {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.75;
+  }
+
+  .rc-footer {
+    background: var(--bg-chip);
+    border-radius: 12px;
+    padding: 16px 18px;
+    text-align: center;
+    margin-top: 22px;
+  }
+  .rc-footer-title {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .rc-footer-sub {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .rc-footer-ig {
+    color: var(--green);
+    font-weight: 500;
+    font-size: 13px;
+    display: block;
+    margin-top: 4px;
+  }
+
+  .reset-btn {
+    width: 100%;
+    max-width: 400px;
+    padding: 13px;
+    background: transparent;
+    color: var(--green);
+    border: 0.5px solid var(--pink);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: var(--sans);
+    cursor: pointer;
+    margin-top: 16px;
+    transition: background 0.15s;
+  }
+  .reset-btn:hover { background: var(--bg-chip); }
+
+  .error-hint {
+    font-size: 12px;
+    color: #b05a4a;
+    margin-top: 6px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- FORM PAGE -->
+<div class="page" id="form-page">
+  <div class="logo-area">
+    <div class="brand">氣味棲所 Scent Sanctuary</div>
+    <div class="tagline">用氣味設計空間</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-eyebrow">澄靜 × 氣味入睡筆記</div>
+      <div class="card-title">今晚的感受<br>只屬於你</div>
+      <div class="card-sub">填完生成你的專屬筆記卡，截圖傳給 Katti</div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-label">你的暱稱</div>
+      <input class="line-input" id="name" type="text" placeholder="怎麼稱呼你" />
+      <div class="error-hint" id="name-error">請填入暱稱</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">使用前，我的狀態</div>
+      <div class="chip-row" id="chips">
+        <button class="chip" onclick="this.classList.toggle('on')">腦袋停不下來</button>
+        <button class="chip" onclick="this.classList.toggle('on')">身體很疲憊</button>
+        <button class="chip" onclick="this.classList.toggle('on')">心裡有事</button>
+        <button class="chip" onclick="this.classList.toggle('on')">還好</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">聞到了什麼</div>
+      <input class="line-input" id="scent" type="text" placeholder="一個畫面、一個顏色、一個感覺都可以" />
+    </div>
+
+    <div class="section">
+      <div class="section-label">使用後，有沒有什麼變化</div>
+      <textarea class="line-input" id="after" placeholder="哪怕很細微都值得寫下來"></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="generate()">生成我的筆記卡</button>
+  </div>
+</div>
+
+<!-- RESULT PAGE -->
+<div class="result-page" id="result-page">
+  <div class="logo-area">
+    <div class="brand">氣味棲所 Scent Sanctuary</div>
+    <div class="tagline">用氣味設計空間</div>
+  </div>
+
+  <div class="result-hint">截圖這張卡片，傳到 IG 給 Katti</div>
+
+  <div class="result-card" id="result-card">
+    <div class="rc-top">
+      <div class="rc-brand-block">
+        <div class="rc-eyebrow">氣味棲所 × 澄靜</div>
+        <div class="rc-title">氣味入睡筆記</div>
+      </div>
+      <div class="rc-date" id="rc-date"></div>
+    </div>
+    <div class="rc-divider"></div>
+
+    <div class="rc-section">
+      <div class="rc-label">筆記者</div>
+      <div class="rc-name" id="rc-name"></div>
+    </div>
+
+    <div class="rc-section" id="rc-state-section">
+      <div class="rc-label">使用前的狀態</div>
+      <div class="rc-chips" id="rc-chips"></div>
+    </div>
+
+    <div class="rc-section" id="rc-scent-section">
+      <div class="rc-label">聞到了什麼</div>
+      <div class="rc-text" id="rc-scent"></div>
+    </div>
+
+    <div class="rc-section" id="rc-after-section">
+      <div class="rc-label">使用後的變化</div>
+      <div class="rc-text" id="rc-after"></div>
+    </div>
+
+    <div class="rc-footer">
+      <div class="rc-footer-title">把這張筆記傳給 Katti</div>
+      <div class="rc-footer-sub">
+        回傳截圖即可獲得下次實體課折價券 NT$100
+        <span class="rc-footer-ig">IG @kattibliss.scent</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="reset()">重新填寫</button>
+</div>
+
+<script>
+function generate() {
+  const name = document.getElementById('name').value.trim();
+  const errEl = document.getElementById('name-error');
+
+  if (!name) {
+    errEl.style.display = 'block';
+    document.getElementById('name').focus();
+    return;
+  }
+  errEl.style.display = 'none';
+
+  const selected = [...document.querySelectorAll('#chips .chip.on')].map(c => c.textContent);
+  const scent = document.getElementById('scent').value.trim();
+  const after = document.getElementById('after').value.trim();
+
+  const now = new Date();
+  const dateStr = now.getFullYear() + '.' + String(now.getMonth()+1).padStart(2,'0') + '.' + String(now.getDate()).padStart(2,'0');
+  document.getElementById('rc-date').textContent = dateStr;
+  document.getElementById('rc-name').textContent = name;
+
+  const chipsEl = document.getElementById('rc-chips');
+  chipsEl.innerHTML = '';
+  if (selected.length) {
+    selected.forEach(s => {
+      const c = document.createElement('span');
+      c.className = 'rc-chip';
+      c.textContent = s;
+      chipsEl.appendChild(c);
+    });
+    document.getElementById('rc-state-section').style.display = 'block';
+  } else {
+    document.getElementById('rc-state-section').style.display = 'none';
+  }
+
+  if (scent) {
+    document.getElementById('rc-scent').textContent = scent;
+    document.getElementById('rc-scent-section').style.display = 'block';
+  } else {
+    document.getElementById('rc-scent-section').style.display = 'none';
+  }
+
+  if (after) {
+    document.getElementById('rc-after').textContent = after;
+    document.getElementById('rc-after-section').style.display = 'block';
+  } else {
+    document.getElementById('rc-after-section').style.display = 'none';
+  }
+
+  document.getElementById('form-page').style.display = 'none';
+  const rp = document.getElementById('result-page');
+  rp.style.display = 'flex';
+  window.scrollTo(0, 0);
+}
+
+function reset() {
+  document.getElementById('name').value = '';
+  document.getElementById('name-error').style.display = 'none';
+  document.querySelectorAll('#chips .chip').forEach(c => c.classList.remove('on'));
+  document.getElementById('scent').value = '';
+  document.getElementById('after').value = '';
+  document.getElementById('result-page').style.display = 'none';
+  document.getElementById('form-page').style.display = 'flex';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
